@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>AbrarVerse Xtra — AI Prompt Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#06060E;--surface:#0F0F1C;--card:#13131F;--border:#1E1E30;--border2:#2A2A40;
+  --accent:#6C47FF;--accent2:#8B6BFF;--accent3:#B89AFF;
+  --text:#F0F0FA;--text2:#A0A0C0;--text3:#6060A0;
+  --tag-ai-bg:rgba(108,71,255,0.12);--tag-ai:#B89AFF;
+  --green:#10B981;--green-bg:rgba(16,185,129,0.1);--red:#EF4444;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Hind Siliguri',sans-serif;min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:66px;background:rgba(6,6,14,0.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.nav-logo .li{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:1rem;box-shadow:0 0 16px rgba(108,71,255,0.4)}
+.logo-name{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.15rem;letter-spacing:-0.02em}
+.logo-name span{background:linear-gradient(90deg,var(--accent2),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo-sub{font-size:0.6rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;background:linear-gradient(90deg,var(--accent),#C084FC);-webkit-background-clip:text;-webkit-text-fill-color:transparent;opacity:0.8}
+.nav-right{display:flex;align-items:center;gap:1.2rem}
+.nav-links{display:flex;align-items:center;gap:1.5rem}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:0.88rem;font-family:'Space Grotesk',sans-serif;font-weight:500;transition:color 0.2s}
+.nav-links a:hover{color:var(--text)}
+.admin-btn{padding:7px 16px;border-radius:8px;background:transparent;border:1px solid var(--border2);color:var(--text2);font-size:0.8rem;font-family:'Space Grotesk',sans-serif;font-weight:500;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:6px}
+.admin-btn:hover{border-color:var(--accent2);color:var(--accent3)}
+.admin-btn.logged-in{border-color:var(--green);color:var(--green)}
+
+/* HERO */
+.hero{position:relative;text-align:center;padding:6rem 2rem 4rem;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(108,71,255,0.2) 0%,transparent 70%)}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:0.75rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent3);margin-bottom:1.4rem;font-family:'Space Grotesk',sans-serif}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';display:block;width:32px;height:1px;background:linear-gradient(90deg,transparent,var(--accent2));opacity:0.6}
+.hero-eyebrow::after{transform:scaleX(-1)}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.2rem,5.5vw,4rem);font-weight:700;letter-spacing:-0.03em;line-height:1.1;margin-bottom:1.2rem}
+.hero h1 .grad{background:linear-gradient(135deg,#A78BFA 0%,#C084FC 40%,#E879F9 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{max-width:500px;margin:0 auto 2.5rem;color:var(--text2);font-size:1rem;line-height:1.7}
+.hero-stats{display:inline-flex;gap:3rem;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.2rem 2.5rem}
+.stat-num{font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:700;background:linear-gradient(135deg,var(--accent2),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block;line-height:1.2}
+.stat-label{font-size:0.75rem;color:var(--text3);margin-top:2px}
+
+/* SEARCH + FILTER */
+.search-section{max-width:1200px;margin:2.5rem auto 0;padding:0 1.5rem 1.5rem}
+.search-bar{display:flex;align-items:center;background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:0.65rem 1rem;gap:0.75rem;margin-bottom:1.2rem;transition:border-color 0.2s}
+.search-bar:focus-within{border-color:var(--accent)}
+.search-bar svg{color:var(--text3);flex-shrink:0;width:18px;height:18px}
+.search-bar input{flex:1;background:transparent;border:none;outline:none;color:var(--text);font-size:0.9rem;font-family:'Hind Siliguri',sans-serif}
+.search-bar input::placeholder{color:var(--text3)}
+.filter-scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.filter-scroll::-webkit-scrollbar{display:none}
+.f-btn{padding:7px 16px;border-radius:20px;border:1px solid var(--border2);background:transparent;color:var(--text2);font-size:0.78rem;font-weight:500;font-family:'Space Grotesk',sans-serif;cursor:pointer;white-space:nowrap;transition:all 0.2s;flex-shrink:0}
+.f-btn:hover{border-color:var(--accent2);color:var(--accent3);background:var(--tag-ai-bg)}
+.f-btn.active{border-color:var(--accent);color:#fff;background:var(--accent)}
+
+/* GRID */
+.grid-section{max-width:1200px;margin:0 auto;padding:0 1.5rem 5rem}
+.grid-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
+.grid-header h2{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:600}
+.grid-header span{font-size:0.8rem;color:var(--text3)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.25rem}
+
+/* CARD */
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform 0.25s,box-shadow 0.25s,border-color 0.25s;animation:fadeUp 0.5s both}
+.card:hover{transform:translateY(-5px);box-shadow:0 20px 60px rgba(108,71,255,0.15);border-color:rgba(108,71,255,0.35)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.card-img-wrap{position:relative;overflow:hidden;background:var(--surface)}
+.card-img-wrap img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;transition:transform 0.4s}
+.card:hover .card-img-wrap img{transform:scale(1.04)}
+.card-img-wrap.portrait img{aspect-ratio:3/4}
+.card-img-wrap.wide img{aspect-ratio:16/9}
+.card-img-placeholder{width:100%;display:flex;align-items:center;justify-content:center;font-size:3rem;background:linear-gradient(135deg,#0f0f20,#1a0f35,#0f0f20);color:rgba(168,85,247,0.25);user-select:none}
+.ph-landscape{aspect-ratio:4/3}.ph-portrait{aspect-ratio:3/4}.ph-wide{aspect-ratio:16/9}
+.img-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(6,6,14,0.9),transparent);padding:1.5rem 1rem 0.75rem;display:flex;justify-content:space-between;align-items:flex-end}
+.cat-badge{font-size:0.68rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;background:rgba(0,0,0,0.5);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.1);padding:4px 10px;border-radius:20px;color:#fff}
+.tool-badge{font-size:0.68rem;font-weight:600;background:var(--tag-ai-bg);border:1px solid rgba(108,71,255,0.3);padding:4px 10px;border-radius:20px;color:var(--accent3)}
+.card-body{padding:1.1rem 1.2rem 1.3rem}
+.card-title{font-family:'Space Grotesk',sans-serif;font-size:0.95rem;font-weight:600;color:var(--text);margin-bottom:0.85rem;line-height:1.4}
+.prompt-box{background:var(--bg);border:1px solid var(--border2);border-radius:10px;overflow:hidden}
+.prompt-box-header{display:flex;align-items:center;justify-content:space-between;padding:0.55rem 0.85rem;border-bottom:1px solid var(--border)}
+.prompt-label-txt{font-size:0.65rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);font-family:'Space Grotesk',sans-serif}
+.copy-btn{display:flex;align-items:center;gap:5px;padding:4px 12px;border-radius:6px;background:var(--surface);border:1px solid var(--border2);color:var(--text2);font-size:0.7rem;font-family:'Space Grotesk',sans-serif;font-weight:500;cursor:pointer;transition:all 0.2s}
+.copy-btn:hover{border-color:var(--accent2);color:var(--accent3)}
+.copy-btn.copied{border-color:var(--green);color:var(--green);background:var(--green-bg)}
+.copy-btn svg{width:11px;height:11px}
+.prompt-text-wrap{padding:0.75rem 0.85rem;max-height:110px;overflow-y:auto}
+.prompt-text{font-family:'JetBrains Mono',monospace;font-size:0.72rem;line-height:1.7;color:#A78BFA;white-space:pre-wrap;word-break:break-word}
+
+/* ADMIN DELETE BTN on card */
+.card-admin-bar{display:none;padding:0.5rem 1.2rem;border-top:1px solid var(--border);background:rgba(239,68,68,0.04)}
+.card-admin-bar.visible{display:flex;justify-content:flex-end}
+.del-btn{padding:4px 14px;border-radius:6px;background:transparent;border:1px solid rgba(239,68,68,0.3);color:var(--red);font-size:0.72rem;font-family:'Space Grotesk',sans-serif;cursor:pointer;transition:all 0.2s}
+.del-btn:hover{background:rgba(239,68,68,0.1)}
+
+/* EMPTY */
+.empty-state{display:none;text-align:center;padding:5rem 2rem;color:var(--text3)}
+.empty-icon{font-size:3rem;margin-bottom:1rem;opacity:0.4}
+
+/* ── LOGIN MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:500;background:rgba(0,0,0,0.8);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.open{display:flex}
+.modal{background:var(--card);border:1px solid var(--border2);border-radius:20px;width:100%;max-width:420px;animation:slideUp 0.3s both}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:1.3rem 1.5rem;border-bottom:1px solid var(--border)}
+.modal-head h3{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:600}
+.modal-close{width:30px;height:30px;border-radius:50%;background:var(--surface);border:1px solid var(--border2);color:var(--text2);font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+.modal-close:hover{border-color:var(--red);color:var(--red)}
+.modal-body{padding:1.8rem 1.5rem}
+.login-icon{text-align:center;font-size:2.5rem;margin-bottom:1rem}
+.login-desc{text-align:center;color:var(--text2);font-size:0.88rem;margin-bottom:1.5rem;line-height:1.6}
+.pw-wrap{position:relative}
+.pw-wrap input{width:100%;background:var(--bg);border:1px solid var(--border2);border-radius:10px;padding:0.75rem 3rem 0.75rem 1rem;color:var(--text);font-size:0.95rem;outline:none;transition:border-color 0.2s;letter-spacing:0.1em}
+.pw-wrap input:focus{border-color:var(--accent)}
+.pw-toggle{position:absolute;right:0.85rem;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text3);cursor:pointer;font-size:1rem;padding:0}
+.login-error{color:var(--red);font-size:0.8rem;margin-top:0.5rem;display:none;text-align:center}
+.login-btn{width:100%;margin-top:1.2rem;padding:12px;border-radius:10px;background:var(--accent);color:#fff;border:none;font-size:0.9rem;font-weight:600;font-family:'Space Grotesk',sans-serif;cursor:pointer;transition:all 0.2s;box-shadow:0 0 20px rgba(108,71,255,0.3)}
+.login-btn:hover{background:var(--accent2)}
+
+/* ── ADD PROMPT MODAL ── */
+.add-modal{max-width:580px;max-height:92vh;overflow-y:auto}
+.form-group{margin-bottom:1rem}
+.form-label{display:block;font-size:0.78rem;font-weight:600;color:var(--text2);margin-bottom:0.4rem;font-family:'Space Grotesk',sans-serif;letter-spacing:0.04em}
+.form-input,.form-select,.form-textarea{width:100%;background:var(--bg);border:1px solid var(--border2);border-radius:8px;padding:0.65rem 0.85rem;color:var(--text);font-family:'Hind Siliguri',sans-serif;font-size:0.88rem;outline:none;transition:border-color 0.2s}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--accent)}
+.form-textarea{resize:vertical;min-height:100px;font-family:'JetBrains Mono',monospace;font-size:0.78rem;line-height:1.6}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.img-upload-zone{border:2px dashed var(--border2);border-radius:10px;padding:1.5rem;text-align:center;cursor:pointer;transition:all 0.2s;margin-bottom:1rem}
+.img-upload-zone:hover,.img-upload-zone.has-img{border-color:var(--accent);background:rgba(108,71,255,0.04)}
+.img-upload-zone p{font-size:0.82rem;color:var(--text3);margin-top:0.5rem}
+.img-upload-zone img{width:100%;border-radius:6px;display:none;margin-bottom:0.5rem}
+.img-upload-zone img.show{display:block}
+.submit-btn{width:100%;padding:12px;border-radius:10px;background:var(--accent);color:#fff;border:none;font-size:0.9rem;font-weight:600;font-family:'Space Grotesk',sans-serif;cursor:pointer;transition:all 0.2s;margin-top:0.5rem;box-shadow:0 0 20px rgba(108,71,255,0.3)}
+.submit-btn:hover{background:var(--accent2);transform:translateY(-1px)}
+
+/* ADMIN FAB */
+.fab{position:fixed;bottom:2rem;right:2rem;z-index:300;width:54px;height:54px;border-radius:50%;background:var(--accent);border:none;color:#fff;font-size:1.5rem;cursor:pointer;box-shadow:0 4px 24px rgba(108,71,255,0.5);transition:all 0.2s;display:none}
+.fab.visible{display:flex;align-items:center;justify-content:center}
+.fab:hover{background:var(--accent2);transform:scale(1.08)}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(80px);z-index:999;background:var(--card);border:1px solid var(--green);border-radius:12px;padding:0.85rem 1.5rem;font-size:0.85rem;color:var(--green);box-shadow:0 8px 30px rgba(0,0,0,0.4);opacity:0;transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1);pointer-events:none;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);background:var(--surface);padding:3rem 2rem 2rem}
+.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem}
+.footer-brand .flogo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.05rem;display:flex;align-items:center;gap:8px;margin-bottom:0.85rem}
+.footer-brand .flogo .fli{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:0.8rem}
+.footer-brand p{font-size:0.83rem;color:var(--text2);line-height:1.7;max-width:260px}
+.footer-col h4{font-family:'Space Grotesk',sans-serif;font-size:0.78rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);margin-bottom:0.85rem}
+.footer-col a{display:block;color:var(--text2);text-decoration:none;font-size:0.85rem;margin-bottom:0.55rem;transition:color 0.2s}
+.footer-col a:hover{color:var(--accent3)}
+.social-link{display:flex !important;align-items:center;gap:8px;padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);margin-bottom:8px !important;transition:all 0.2s !important}
+.social-link:hover{border-color:var(--accent2) !important;color:var(--accent3) !important;background:var(--tag-ai-bg) !important;transform:translateX(4px)}
+.footer-bottom{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding-top:1.5rem;flex-wrap:wrap;gap:0.75rem}
+.footer-bottom p{font-size:0.78rem;color:var(--text3)}
+.powered{font-size:0.78rem;color:var(--text3);display:flex;align-items:center;gap:6px}
+.powered strong{background:linear-gradient(90deg,var(--accent2),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700}
+
+@media(max-width:768px){
+  nav{padding:0 1rem}
+  .nav-links{display:none}
+  .hero{padding:4rem 1.2rem 3rem}
+  .hero-stats{gap:1.5rem;padding:1rem 1.5rem}
+  .stat-num{font-size:1.3rem}
+  .grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="li">⚡</div>
+    <div>
+      <div class="logo-name"><span>AbrarVerse</span> Xtra</div>
+      <div class="logo-sub">AI Prompt Library</div>
+    </div>
+  </a>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="#prompts">Prompts</a>
+      <a href="https://youtube.com/@abrarverse18?si=WhAWO4NcxfWI_i3Q" target="_blank">YouTube</a>
+      <a href="https://www.tiktok.com/@tbyabrar?_r=1&_t=ZS-9816yvqwU1F" target="_blank">TikTok</a>
+      <a href="https://www.facebook.com/share/1JdQCU2yH4/" target="_blank">Facebook</a>
+    </div>
+    <button class="admin-btn" id="adminBtn" onclick="handleAdminBtn()">
+      🔐 <span id="adminBtnTxt">Admin</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-eyebrow">AI Image Prompt Library</div>
+  <h1>প্রম্প্টের <span class="grad">কারখানা</span></h1>
+  <p class="hero-sub">AI Generated ছবি দেখো, প্রম্প্ট কপি করো এবং নিজের ছবি তৈরি করো — একদম ফ্রি!</p>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num" id="totalStat">6</span>
+      <div class="stat-label">মোট প্রম্প্ট</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">5+</span>
+      <div class="stat-label">AI টুলস</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">100%</span>
+      <div class="stat-label">ফ্রি</div>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH + FILTER -->
+<div class="search-section">
+  <div class="search-bar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    <input type="text" id="searchInput" placeholder="প্রম্প্ট সার্চ করো..."/>
+  </div>
+  <div class="filter-scroll" id="filterRow">
+    <button class="f-btn active" data-filter="all">🌐 সব</button>
+    <button class="f-btn" data-filter="portrait">🧑 Portrait</button>
+    <button class="f-btn" data-filter="cinematic">🎬 Cinematic</button>
+    <button class="f-btn" data-filter="fantasy">🌿 Fantasy</button>
+    <button class="f-btn" data-filter="football">⚽ Football</button>
+    <button class="f-btn" data-filter="product">📦 Product</button>
+    <button class="f-btn" data-filter="anime">✨ Anime</button>
+    <button class="f-btn" data-filter="architecture">🏛️ Architecture</button>
+    <button class="f-btn" data-filter="nature">🌄 Nature</button>
+  </div>
+</div>
+
+<!-- GRID -->
+<div class="grid-section" id="prompts">
+  <div class="grid-header">
+    <h2>সব প্রম্প্ট</h2>
+    <span id="countTxt">6 টি দেখাচ্ছে</span>
+  </div>
+  <div class="grid" id="cardGrid"></div>
+  <div class="empty-state" id="emptyState">
+    <div class="empty-icon">🔍</div>
+    <p>কোনো প্রম্প্ট পাওয়া যায়নি।</p>
+  </div>
+</div>
+
+<!-- ADMIN FAB (+ button, only when logged in) -->
+<button class="fab" id="fab" onclick="openAddModal()" title="নতুন প্রম্প্ট যোগ করো">+</button>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginOverlay" onclick="closeMO(event,'loginOverlay')">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Admin Login</h3>
+      <button class="modal-close" onclick="closeOverlay('loginOverlay')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="login-icon">🔐</div>
+      <p class="login-desc">শুধুমাত্র Abrar-এর জন্য।<br/>পাসওয়ার্ড দিয়ে প্রম্প্ট যোগ / ডিলিট করো।</p>
+      <div class="pw-wrap">
+        <input type="password" id="pwInput" placeholder="পাসওয়ার্ড লিখো" onkeydown="if(event.key==='Enter')doLogin()"/>
+        <button class="pw-toggle" onclick="togglePw()">👁</button>
+      </div>
+      <div class="login-error" id="loginError">❌ পাসওয়ার্ড ভুল হয়েছে!</div>
+      <button class="login-btn" onclick="doLogin()">লগইন করো</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD PROMPT MODAL -->
+<div class="modal-overlay" id="addOverlay" onclick="closeMO(event,'addOverlay')">
+  <div class="modal add-modal">
+    <div class="modal-head">
+      <h3>✨ নতুন প্রম্প্ট যোগ করো</h3>
+      <button class="modal-close" onclick="closeOverlay('addOverlay')">✕</button>
+    </div>
+    <div class="modal-body">
+      <!-- Image upload -->
+      <div class="img-upload-zone" id="imgZone" onclick="document.getElementById('imgFile').click()">
+        <img id="imgPreview" src="" alt="preview"/>
+        <div id="imgZoneTxt">
+          <div style="font-size:2rem">🖼️</div>
+          <p>ক্লিক করে ছবি আপলোড করো<br/><small style="color:var(--text3)">(JPG, PNG, WEBP)</small></p>
+        </div>
+      </div>
+      <input type="file" id="imgFile" accept="image/*" style="display:none" onchange="previewImg(this)"/>
+
+      <div class="form-group">
+        <label class="form-label">টাইটেল *</label>
+        <input type="text" class="form-input" id="fTitle" placeholder="যেমন: Neon Noir Dhaka Street"/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">ক্যাটাগরি *</label>
+          <select class="form-select" id="fCat">
+            <option value="cinematic">🎬 Cinematic</option>
+            <option value="portrait">🧑 Portrait</option>
+            <option value="fantasy">🌿 Fantasy</option>
+            <option value="football">⚽ Football</option>
+            <option value="product">📦 Product</option>
+            <option value="anime">✨ Anime</option>
+            <option value="architecture">🏛️ Architecture</option>
+            <option value="nature">🌄 Nature</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">AI টুল *</label>
+          <select class="form-select" id="fTool">
+            <option>Midjourney</option>
+            <option>Leonardo AI</option>
+            <option>Kling AI</option>
+            <option>GPT-4o</option>
+            <option>Stable Diffusion</option>
+            <option>Flux</option>
+            <option>Ideogram</option>
+            <option>Adobe Firefly</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">ইমেজ রেশিও</label>
+        <select class="form-select" id="fRatio">
+          <option value="landscape">Landscape (4:3)</option>
+          <option value="portrait">Portrait (3:4)</option>
+          <option value="wide">Wide (16:9)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">প্রম্প্ট *</label>
+        <textarea class="form-textarea" id="fPrompt" placeholder="এখানে AI image prompt লিখো বা পেস্ট করো..."></textarea>
+      </div>
+      <button class="submit-btn" onclick="addCard()">✅ সাইটে যোগ করো</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="flogo"><div class="fli">⚡</div> AbrarVerse Xtra</div>
+      <p>AI Generated ছবির সবচেয়ে বড় বাংলা প্রম্প্ট লাইব্রেরি। প্রম্প্ট কপি করো, ছবি বানাও।</p>
+    </div>
+    <div class="footer-col">
+      <h4>এক্সপ্লোর</h4>
+      <a href="#prompts">সব প্রম্প্ট</a>
+      <a href="#" onclick="setFilter('portrait')">Portrait</a>
+      <a href="#" onclick="setFilter('cinematic')">Cinematic</a>
+      <a href="#" onclick="setFilter('fantasy')">Fantasy</a>
+      <a href="#" onclick="setFilter('football')">Football</a>
+    </div>
+    <div class="footer-col">
+      <h4>Follow us on</h4>
+      <a href="https://youtube.com/@abrarverse18?si=WhAWO4NcxfWI_i3Q" target="_blank" class="social-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+        ইউটিউব
+      </a>
+      <a href="https://www.tiktok.com/@tbyabrar?_r=1&_t=ZS-9816yvqwU1F" target="_blank" class="social-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 3.3A4.9 4.9 0 0114.7 0h-3.4v16.4a2.9 2.9 0 11-2-2.8V10a6.3 6.3 0 105.4 6.4V8.2a8.2 8.2 0 004.9 1.6V6.4a4.9 4.9 0 01-2.9 0 4.9 4.9 0 01-2-.7 4.9 4.9 0 00.9-2.4z"/></svg>
+        টিকটক
+      </a>
+      <a href="https://www.facebook.com/share/1JdQCU2yH4/" target="_blank" class="social-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.4 18.6 0 12 0S0 5.4 0 12.07C0 18.1 4.4 23.1 10.1 24v-8.4H7.1v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9v2.2h3.3l-.5 3.5H14v8.4C19.6 23.1 24 18.1 24 12.07z"/></svg>
+        ফেসবুক
+      </a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 AbrarVerse Xtra. All rights reserved.</p>
+    <div class="powered">Powered by <strong>AbrarVerse</strong> ⚡</div>
+  </div>
+</footer>
+
+<script>
+// ══════════════════════════════════
+//  ⚠️ ADMIN PASSWORD — শুধু এটা বদলাও
+const ADMIN_PASSWORD = 'abrarverse2026';
+// ══════════════════════════════════
+
+let isAdmin = false;
+let currentImg = null;
+let activeFilter = 'all';
+let searchQ = '';
+
+const CAT_LABEL = {portrait:'Portrait',cinematic:'Cinematic',fantasy:'Fantasy',football:'Football',product:'Product',anime:'Anime',architecture:'Architecture',nature:'Nature'};
+const CAT_EMOJI = {portrait:'🧑',cinematic:'🎬',fantasy:'🌿',football:'⚽',product:'📦',anime:'✨',architecture:'🏛️',nature:'🌄'};
+
+// ── DEFAULT DATA ──
+let allCards = [
+  {id:1,cat:'cinematic',tool:'Midjourney',ratio:'wide',title:'রাতের শহর — Neon Noir',prompt:'A rain-soaked Dhaka street at midnight, neon signs reflecting in puddles, cinematic wide angle shot, moody blue and orange tones, ultra realistic, 8k, depth of field, Blade Runner aesthetic, volumetric fog --ar 16:9 --v 6 --style raw',img:null,emoji:'🌌'},
+  {id:2,cat:'portrait',tool:'Leonardo AI',ratio:'portrait',title:'Tech Creator Portrait — Studio',prompt:'Professional tech YouTuber portrait, South Asian male, confident expression, soft studio lighting, dark background with subtle purple bokeh, wearing casual hoodie, 4K sharp, cinematic color grade, Sony A7 35mm lens, hyper realistic',img:null,emoji:'🧑‍💻'},
+  {id:3,cat:'football',tool:'Kling AI',ratio:'wide',title:'Argentina World Cup Glory',prompt:'Argentina football player lifting the World Cup trophy, confetti explosion, stadium packed with fans in blue and white, golden hour sunlight, slow motion cinematic shot, epic wide angle, ultra dramatic lighting, 8k, photorealistic, emotional atmosphere --ar 16:9',img:null,emoji:'⚽'},
+  {id:4,cat:'fantasy',tool:'Midjourney',ratio:'portrait',title:'বর্ষার জাদু — Monsoon Fantasy',prompt:'A young woman standing in heavy monsoon rain in a lush green Bengali village, white sari, surrounded by floating golden fireflies, magical realism, cinematic portrait, teal and gold color palette, dramatic sky, hyperdetailed, Studio Ghibli meets photography --ar 3:4 --v 6',img:null,emoji:'🌿'},
+  {id:5,cat:'cinematic',tool:'GPT-4o',ratio:'wide',title:'Future Tech — AI Lab Interior',prompt:'Futuristic AI research lab interior, holographic displays floating in air, dark room with electric blue and purple ambient lighting, scientist silhouette working at glowing terminal, photorealistic, cinematic depth of field, ultra wide 21:9 perspective, sci-fi atmosphere',img:null,emoji:'🚀'},
+  {id:6,cat:'portrait',tool:'Kling AI',ratio:'portrait',title:'Rain Scene — Cinematic Personal',prompt:'Cinematic close-up of a young South Asian man standing in the rain at night, wet hair, city lights blurred in background, melancholic expression, shallow depth of field, moody blue-teal grade, rain droplets visible on face, ARRI camera look, film grain, ultra realistic 4K portrait',img:null,emoji:'🌧️'},
+];
+
+// ── RENDER ──
+function renderCards(){
+  const grid=document.getElementById('cardGrid');
+  const empty=document.getElementById('emptyState');
+  document.getElementById('totalStat').textContent=allCards.length;
+
+  let list=allCards.filter(c=>{
+    const mf=activeFilter==='all'||c.cat===activeFilter;
+    const ms=!searchQ||c.title.toLowerCase().includes(searchQ)||c.prompt.toLowerCase().includes(searchQ);
+    return mf&&ms;
+  });
+
+  document.getElementById('countTxt').textContent=list.length+' টি দেখাচ্ছে';
+  if(!list.length){grid.innerHTML='';empty.style.display='block';return}
+  empty.style.display='none';
+
+  grid.innerHTML=list.map((c,i)=>{
+    const delay=Math.min(i*0.06,0.5);
+    const ratioClass=c.ratio==='portrait'?'portrait':c.ratio==='wide'?'wide':'';
+    const phClass=c.ratio==='portrait'?'ph-portrait':c.ratio==='wide'?'ph-wide':'ph-landscape';
+    const imgHtml=c.img
+      ?`<img src="${c.img}" alt="${esc(c.title)}"/>`
+      :`<div class="card-img-placeholder ${phClass}">${c.emoji||'🖼️'}</div>`;
+    return `
+    <div class="card" style="animation-delay:${delay}s">
+      <div class="card-img-wrap ${ratioClass}">
+        ${imgHtml}
+        <div class="img-overlay">
+          <span class="cat-badge">${CAT_EMOJI[c.cat]||''} ${CAT_LABEL[c.cat]||c.cat}</span>
+          <span class="tool-badge">${c.tool}</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">${esc(c.title)}</div>
+        <div class="prompt-box">
+          <div class="prompt-box-header">
+            <span class="prompt-label-txt">PROMPT</span>
+            <button class="copy-btn" onclick="copyPrompt(this,${c.id})">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copy
+            </button>
+          </div>
+          <div class="prompt-text-wrap">
+            <div class="prompt-text">${esc(c.prompt)}</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-admin-bar ${isAdmin?'visible':''}" id="abar-${c.id}">
+        <button class="del-btn" onclick="deleteCard(${c.id})">🗑 ডিলিট করো</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+
+// ── COPY ──
+function copyPrompt(btn,id){
+  const card=allCards.find(c=>c.id===id);
+  if(!card)return;
+  navigator.clipboard.writeText(card.prompt).then(()=>{
+    btn.classList.add('copied');
+    btn.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Copied!`;
+    showToast('✅ প্রম্প্ট কপি হয়েছে!');
+    setTimeout(()=>{
+      btn.classList.remove('copied');
+      btn.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Copy`;
+    },2000);
+  });
+}
+
+// ── FILTER / SEARCH ──
+function setFilter(f){
+  activeFilter=f;
+  document.querySelectorAll('.f-btn').forEach(b=>b.classList.toggle('active',b.dataset.filter===f));
+  renderCards();
+}
+document.getElementById('filterRow').addEventListener('click',e=>{
+  if(e.target.classList.contains('f-btn'))setFilter(e.target.dataset.filter);
+});
+document.getElementById('searchInput').addEventListener('input',e=>{
+  searchQ=e.target.value.toLowerCase();renderCards();
+});
+
+// ── ADMIN AUTH ──
+function handleAdminBtn(){
+  if(isAdmin){logout();}else{openOverlay('loginOverlay');}
+}
+function doLogin(){
+  const pw=document.getElementById('pwInput').value;
+  const err=document.getElementById('loginError');
+  if(pw===ADMIN_PASSWORD){
+    isAdmin=true;
+    closeOverlay('loginOverlay');
+    document.getElementById('pwInput').value='';
+    err.style.display='none';
+    document.getElementById('adminBtn').classList.add('logged-in');
+    document.getElementById('adminBtnTxt').textContent='Logout';
+    document.getElementById('fab').classList.add('visible');
+    renderCards();
+    showToast('🎉 Admin হিসেবে লগইন হয়েছো!');
+  } else {
+    err.style.display='block';
+    document.getElementById('pwInput').value='';
+    document.getElementById('pwInput').focus();
+  }
+}
+function logout(){
+  isAdmin=false;
+  document.getElementById('adminBtn').classList.remove('logged-in');
+  document.getElementById('adminBtnTxt').textContent='Admin';
+  document.getElementById('fab').classList.remove('visible');
+  renderCards();
+  showToast('👋 লগআউট হয়েছো');
+}
+function togglePw(){
+  const inp=document.getElementById('pwInput');
+  inp.type=inp.type==='password'?'text':'password';
+}
+
+// ── ADD PROMPT ──
+function openAddModal(){if(!isAdmin)return;openOverlay('addOverlay')}
+function previewImg(input){
+  const file=input.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    currentImg=e.target.result;
+    const prev=document.getElementById('imgPreview');
+    prev.src=currentImg;prev.classList.add('show');
+    document.getElementById('imgZoneTxt').style.display='none';
+    document.getElementById('imgZone').classList.add('has-img');
+  };
+  reader.readAsDataURL(file);
+}
+function addCard(){
+  if(!isAdmin)return;
+  const title=document.getElementById('fTitle').value.trim();
+  const prompt=document.getElementById('fPrompt').value.trim();
+  const cat=document.getElementById('fCat').value;
+  const tool=document.getElementById('fTool').value;
+  const ratio=document.getElementById('fRatio').value;
+  if(!title||!prompt){showToast('⚠️ টাইটেল ও প্রম্প্ট দেওয়া আবশ্যক!','#EF4444');return;}
+  allCards.unshift({id:Date.now(),cat,tool,ratio,title,prompt,img:currentImg,emoji:'🖼️'});
+  closeOverlay('addOverlay');
+  resetAddForm();
+  renderCards();
+  showToast('🎉 প্রম্প্ট সফলভাবে যোগ হয়েছে!');
+  document.getElementById('prompts').scrollIntoView({behavior:'smooth'});
+}
+function resetAddForm(){
+  ['fTitle','fPrompt'].forEach(id=>document.getElementById(id).value='');
+  currentImg=null;
+  const prev=document.getElementById('imgPreview');
+  prev.src='';prev.classList.remove('show');
+  document.getElementById('imgZoneTxt').style.display='';
+  document.getElementById('imgZone').classList.remove('has-img');
+  document.getElementById('imgFile').value='';
+}
+
+// ── DELETE ──
+function deleteCard(id){
+  if(!isAdmin)return;
+  if(!confirm('এই প্রম্প্টটা ডিলিট করবো?'))return;
+  allCards=allCards.filter(c=>c.id!==id);
+  renderCards();
+  showToast('🗑 প্রম্প্ট ডিলিট হয়েছে!');
+}
+
+// ── MODAL HELPERS ──
+function openOverlay(id){document.getElementById(id).classList.add('open')}
+function closeOverlay(id){document.getElementById(id).classList.remove('open')}
+function closeMO(e,id){if(e.target===document.getElementById(id))closeOverlay(id)}
+function openAddModal(){if(!isAdmin)return;resetAddForm();openOverlay('addOverlay')}
+
+// ── TOAST ──
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// ── INIT ──
+renderCards();
+</script>
+</body>
+</html>
